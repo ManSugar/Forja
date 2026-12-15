@@ -1,6 +1,6 @@
 # Performance
 
-Web (y, con el tiempo, app) de **mejora personal global**: forma física, notas de la Universidad, hábitos y lo que vaya surgiendo. La vamos construyendo poco a poco, aprendiendo a programar por el camino.
+Web (y, con el tiempo, app) de **mejora personal global**: forma física, notas de la Universidad y lo que vaya surgiendo. La construyo poco a poco, decidiendo yo cada paso.
 
 ## Tecnologías
 
@@ -33,7 +33,4 @@ performance/
 
 ## Hoja de ruta
 
-- [x] Estructura inicial y página de inicio
-- [ ] Sección de forma física
-- [ ] Sección de notas de la Universidad
-- [ ] Guardar datos en el navegador
+- [x] Estructura inicial de carpetas y archivos
