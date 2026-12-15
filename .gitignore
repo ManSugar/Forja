@@ -1,0 +1,5 @@
+# Archivos que macOS crea solo y no queremos subir
+.DS_Store
+
+# Ajustes personales del editor
+.vscode/
