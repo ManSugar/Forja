@@ -1,0 +1,88 @@
+/* ==========================================================
+   styles.css · El "diseño" de la web: colores, tamaños, etc.
+   ========================================================== */
+
+/* Variables: colores que usamos en toda la web.
+   Si cambias uno aquí, cambia en todas partes. */
+:root {
+  --color-fondo: #f5f7fb;
+  --color-texto: #1f2937;
+  --color-principal: #4f46e5;
+  --color-tarjeta: #ffffff;
+  --radio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+}
+
+.cabecera {
+  background: var(--color-principal);
+  color: white;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 0;
+  opacity: 0.85;
+}
+
+.contenido {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.saludo {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Rejilla de tarjetas: se adapta sola al ancho de la pantalla */
+.facetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.8rem;
+  background: #eef2ff;
+  color: var(--color-principal);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.pie {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
