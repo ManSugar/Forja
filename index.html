@@ -3,13 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Performance</title>
+  <title>Performance · by SugarMan</title>
+
+  <!-- Tipografías: Orbitron (títulos y números) y Rajdhani (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cristal-mascara.css">
 </head>
 <body>
 
-  <!-- Aquí irá el contenido de la página -->
+  <!-- Rejilla de fondo -->
+  <div class="fondo" aria-hidden="true"></div>
 
+  <!-- ============ CABECERA: nombre + nivel del holograma ============ -->
+  <header class="cabecera">
+    <div class="marca">
+      <span class="marca-logo" aria-hidden="true"></span>
+      <span class="marca-texto">
+        <span>PERFORMANCE</span>
+        <small>by SugarMan</small>
+      </span>
+    </div>
+
+    <div class="estado">
+      <div class="estado-fila">
+        <button class="estado-nombre" id="cab-nombre" title="Editar perfil">Sin nombre</button>
+        <span class="estado-rango" id="cab-rango">Renacer</span>
+      </div>
+      <div class="nivel">
+        <span class="nivel-etq">NIVEL</span>
+        <div class="nivel-barra" role="meter" aria-label="Nivel" aria-valuemin="1" aria-valuemax="99">
+          <div class="nivel-relleno" id="nivel-relleno"></div>
+        </div>
+        <span class="nivel-num"><strong id="nivel-num">50</strong><small>/99</small></span>
+      </div>
+      <div class="estado-pie">
+        <span class="nivel-delta" id="nivel-delta">Sin datos esta semana</span>
+        <span class="proxima" id="cab-proxima"></span>
+      </div>
+    </div>
+
+    <div class="cabecera-dcha">
+      <span class="semana-actual" id="semana-actual">SEMANA —</span>
+    </div>
+  </header>
+
+  <!-- ============ CUERPO: holograma (centro) + panel (lado) ============ -->
+  <main class="layout">
+
+    <section class="escenario" id="escenario">
+      <!-- Lona estilo NBA sobre la lona del gimnasio: etapas superadas y la semana en que se superaron.
+           Va antes del lienzo 3D para quedar detrás del personaje. -->
+      <div class="lona" id="lona" aria-label="Etapas superadas"></div>
+      <!-- Nombre de la partida, estampado arriba en la lona -->
+      <div class="lona-nombre" id="lona-nombre" hidden></div>
+
+      <canvas id="holo" aria-label="Holograma 3D de tu personaje"></canvas>
+
+      <!-- Interfaz que flota alrededor del holograma -->
+      <div class="hud" aria-hidden="true">
+        <span class="esquina sup-izq"></span><span class="esquina sup-dch"></span>
+        <span class="esquina inf-izq"></span><span class="esquina inf-dch"></span>
+
+        <div class="hud-bloque hud-si">
+          <span class="hud-etq">SUJETO</span>
+          <strong id="hud-sujeto">Sin nombre</strong>
+          <span class="hud-datos" id="hud-datos"></span>
+        </div>
+        <div class="hud-bloque hud-sd">
+          <span class="hud-etq">SINCRONIZACIÓN</span>
+          <strong id="hud-sync">50%</strong>
+        </div>
+        <div class="hud-bloque hud-ii">
+          <span class="hud-etq">ESTA SEMANA</span>
+          <div class="hud-lista" id="hud-semana"></div>
+        </div>
+        <div class="hud-bloque hud-id">
+          <span class="hud-etq">ARRASTRA PARA GIRAR</span>
+        </div>
+      </div>
+
+      <!-- Radar de los 6 pilares (su nota de 1 a 99), a la izquierda del personaje -->
+      <div class="radar" id="radar" hidden>
+        <div class="radar-arte" id="radar-arte"></div>
+      </div>
+
+      <!-- Medalla de la etapa, al lado del personaje, con el nivel -->
+      <div class="medalla" id="medalla" aria-live="polite">
+        <div class="medalla-arte" id="medalla-arte"></div>
+        <strong class="medalla-nombre" id="medalla-nombre"></strong>
+      </div>
+
+      <!-- Gestos del personaje: se desbloquea uno nuevo en cada etapa -->
+      <div class="gestos" id="gestos" role="toolbar" aria-label="Gestos del personaje"></div>
+
+      <!-- Controles: sonido, paisaje y volumen de la música (en el ordenador, arriba a la derecha del
+           holograma; en móvil y tablet, en una fila debajo del gimnasio) -->
+      <div class="controles">
+        <button class="boton-sonido" id="boton-sonido" type="button" aria-pressed="true" title="Sonido: música y efectos"></button>
+        <!-- Paisaje tras la cristalera: el gimnasio no cambia, solo lo que se ve por el cristal -->
+        <button class="boton-paisaje" id="boton-paisaje" type="button"><span class="pref">PAISAJE: </span>NUEVA YORK</button>
+        <!-- Volumen de la música de fondo (la música suena o se para con el botón SONIDO) -->
+        <label class="control-volumen" title="Volumen de la música">
+          <span>MÚSICA</span>
+          <input id="volumen-musica" type="range" min="0" max="100" step="1" aria-label="Volumen de la música">
+        </label>
+      </div>
+      <div class="vista-previa-aviso" id="aviso-previa" hidden>
+        <span>VISTA PREVIA · <b id="aviso-previa-etapa"></b></span>
+        <button type="button" id="salir-previa">Volver a mi nivel</button>
+      </div>
+
+      <!-- Tarjeta que anuncia la transformación al cambiar de etapa -->
+      <div class="evo" id="evo" aria-live="polite">
+        <span class="evo-tag" id="evo-tag">EVOLUCIÓN</span>
+        <strong class="evo-etapa" id="evo-etapa"></strong>
+        <span class="evo-nombre" id="evo-nombre"></span>
+      </div>
+      <div class="evo-flash" id="evo-flash"></div>
+
+      <!-- Animación del primer inicio: empiezas en el nivel 30 -->
+      <div class="inicio-anim" id="inicio-anim" hidden aria-live="polite">
+        <strong class="inicio-num" id="inicio-num">0</strong>
+        <span class="inicio-nivel" id="inicio-nivel"></span>
+        <span class="inicio-frase">Empieza tu evolución</span>
+      </div>
+
+      <div class="cargando" aria-hidden="true"><span></span>Materializando holograma…</div>
+      <p class="sin-3d-aviso">No se ha podido cargar el holograma 3D. Comprueba tu conexión a internet y recarga la página.</p>
+    </section>
+
+    <aside class="panel">
+      <nav class="pestanas" id="pestanas" role="tablist"></nav>
+      <div class="panel-cuerpo" id="panel-cuerpo"></div>
+    </aside>
+
+  </main>
+
+  <!-- Inicio de sesión: tapa toda la web hasta que entras -->
+  <div class="acceso" id="acceso"></div>
+
+  <!-- Partidas (como el modo carrera): elegir, crear o borrar. Cada partida tiene su propio progreso -->
+  <div class="acceso" id="partidas" hidden></div>
+
+  <!-- Primer inicio: perfil y elección de las facetas de cada pilar -->
+  <div class="bienvenida" id="bienvenida" hidden></div>
+
+  <!-- Avisos breves (p. ej. "Nivel 50 → 51") -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Three.js: la librería que dibuja en 3D, su cargador de modelos y el efecto de resplandor (bloom) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <!-- Firebase: inicio de sesión (Authentication) y datos de cada usuario (Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/nube.js"></script>
+  <script src="js/evolucion.js"></script>
+  <script src="js/sonido.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/medallas.js"></script>
+  <script src="js/radar.js"></script>
+  <script src="js/cuerpo.js"></script>
+  <script src="js/gestos.js"></script>
+  <script src="js/paisaje.js"></script>
+  <script src="js/holograma.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
