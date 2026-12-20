@@ -1495,7 +1495,7 @@ function pintarAcceso(error = '') {
     <div class="acceso-caja" role="dialog" aria-modal="true" aria-label="${registro ? 'Crear cuenta' : 'Iniciar sesión'}">
       <div class="acceso-marca">
         <span class="marca-logo" aria-hidden="true"></span>
-        <span class="marca-texto"><span>PERFORMANCE</span><small>by SugarMan</small></span>
+        <span class="marca-texto"><span>FORJA</span><small>by SugarMan</small></span>
       </div>
       <h2>${registro ? 'Crear cuenta' : 'Iniciar sesión'}</h2>
       ${Nube.disponible ? '' : '<p class="error">Falta conectar Firebase: pega los datos de tu proyecto en <b>js/firebase-config.js</b> (los pasos están en el README).</p>'}
@@ -1812,7 +1812,7 @@ function pintarAsistente() {
   let cuerpo, puedeSeguir, pista = '';
   if (a.paso === 'perfil') {
     cuerpo = `
-      <h2>Bienvenido a <span>Performance</span></h2>
+      <h2>Bienvenido a <span>Forja</span></h2>
       <p class="intro">Cuéntanos quién eres. Podrás cambiarlo cuando quieras en la pestaña «Perfil».</p>
       ${bloqueDatos(a.perfil, 'data-asis')}`;
     puedeSeguir = a.perfil.nombre.trim().length > 0;

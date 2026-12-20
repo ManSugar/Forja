@@ -15,7 +15,12 @@
   'use strict';
 
   const ARCHIVO = 'assets/audio/musica-epica.mp3';
-  const CLAVE = 'performance.volumen-musica';
+  const CLAVE = 'forja.volumen-musica';
+  // Antes la web se llamaba «Performance»: lo guardado con el nombre antiguo se pasa al nuevo (nadie pierde su ajuste)
+  if (localStorage.getItem(CLAVE) === null && localStorage.getItem('performance.volumen-musica') !== null) {
+    localStorage.setItem(CLAVE, localStorage.getItem('performance.volumen-musica'));
+    localStorage.removeItem('performance.volumen-musica');
+  }
   const VOLUMEN_INICIAL = 0.35;
 
   const audio = new Audio(ARCHIVO);

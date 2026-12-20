@@ -17,7 +17,12 @@
 (function () {
   'use strict';
 
-  const CLAVE = 'performance.sonido';
+  const CLAVE = 'forja.sonido';
+  // Antes la web se llamaba «Performance»: lo guardado con el nombre antiguo se pasa al nuevo (nadie pierde su ajuste)
+  if (localStorage.getItem(CLAVE) === null && localStorage.getItem('performance.sonido') !== null) {
+    localStorage.setItem(CLAVE, localStorage.getItem('performance.sonido'));
+    localStorage.removeItem('performance.sonido');
+  }
   let ctx = null, salida = null, eco = null;
   let activo = localStorage.getItem(CLAVE) !== '0';
 

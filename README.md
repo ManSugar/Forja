@@ -1,8 +1,8 @@
-# Performance
+# Forja
 
 **by SugarMan**
 
-👉 **Pruébala aquí:** [mansugar.github.io/Performance](https://mansugar.github.io/Performance/)
+👉 **Pruébala aquí:** [mansugar.github.io/Forja](https://mansugar.github.io/Forja/)
 
 Web (y, con el tiempo, app) de mejora personal global: forma física, notas de la Universidad y lo que vaya surgiendo. La construyo poco a poco, decidiendo yo cada paso.
 
@@ -175,7 +175,7 @@ Está hecho en `js/holograma.js` (compuerta y tiempos, `SECUENCIAS`) y `js/gesto
 ## Estructura de carpetas
 
 ```
-performance/
+forja/
 ├── index.html             → Página de inicio (lo primero que se abre)
 ├── css/
 │   └── styles.css         → Estilos de toda la web
@@ -208,7 +208,7 @@ performance/
 
 Sin esto la web muestra «Falta conectar Firebase» y no deja entrar.
 
-1. Entra en https://console.firebase.google.com con tu cuenta de Google y pulsa **Crear un proyecto** (por ejemplo, «performance-sugarman»). Google Analytics no hace falta.
+1. Entra en https://console.firebase.google.com con tu cuenta de Google y pulsa **Crear un proyecto** (por ejemplo, «forja-sugarman»). Google Analytics no hace falta.
 2. **Cuentas con correo y contraseña:** Compilación → Authentication → Comenzar → Sign-in method → Correo electrónico/contraseña → Habilitar → Guardar.
 3. **Base de datos:** Compilación → Firestore Database → Crear base de datos. Elige una ubicación en Europa (por ejemplo eur3) y empieza en modo de producción.
 4. **Reglas de seguridad** (cada persona solo puede leer y escribir SUS partidas; las fichas del registro semanal solo se pueden crear, nunca cambiar, y solo se borran al borrar su partida). En Firestore, pestaña **Reglas**, sustituye todo por esto y pulsa **Publicar**:
@@ -259,7 +259,7 @@ service cloud.firestore {
 ## Publicar en internet (GitHub Pages, gratis)
 
 1. Sube el proyecto a GitHub (el repositorio tiene que ser público para usar Pages gratis).
-2. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main` y carpeta `/ (root)` → **Save**. En uno o dos minutos la web queda en `https://TU-USUARIO.github.io/Performance/`.
+2. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main` y carpeta `/ (root)` → **Save**. En uno o dos minutos la web queda en `https://TU-USUARIO.github.io/Forja/`.
 3. En Firebase: **Authentication → Configuración → Dominios autorizados → Agregar dominio** y escribe `TU-USUARIO.github.io`. Sin esto la web se abre, pero no deja iniciar sesión.
 4. Cada vez que subas cambios a la rama `main`, la web publicada se actualiza sola.
 

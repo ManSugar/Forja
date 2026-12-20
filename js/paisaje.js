@@ -15,7 +15,12 @@
 (function () {
   'use strict';
 
-  const CLAVE = 'performance.paisaje';
+  const CLAVE = 'forja.paisaje';
+  // Antes la web se llamaba «Performance»: lo guardado con el nombre antiguo se pasa al nuevo (nadie pierde su ajuste)
+  if (localStorage.getItem(CLAVE) === null && localStorage.getItem('performance.paisaje') !== null) {
+    localStorage.setItem(CLAVE, localStorage.getItem('performance.paisaje'));
+    localStorage.removeItem('performance.paisaje');
+  }
   const lista = [
     { id: 'nueva-york', nombre: 'Nueva York, USA', capa: null },
     { id: 'cudillero', nombre: 'Cudillero, España', capa: 'assets/img/paisajes/ventana-cudillero.webp' },
